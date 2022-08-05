@@ -1,5 +1,3 @@
-
-
 # Basic Timed Action
 
 ```ts
