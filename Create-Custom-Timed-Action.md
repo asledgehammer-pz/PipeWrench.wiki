@@ -1,9 +1,15 @@
 # Basic Timed Action
 
 ```ts
-import { ISBaseTimedAction, ISLogSystem, IsoPlayer, ISTimedActionQueue } from "PipeWrench";
+import { ISBaseTimedAction, ISLogSystem, IsoGridSquare, IsoPlayer, ISTimedActionQueue } from "PipeWrench";
 
-export function TestAction(character: IsoPlayer) {
+/**
+ * Test Action
+ * @param character The character that execute the action
+ * @param square A new parameter for this timed action
+ * @returns Return the action
+ */
+export function TestAction(character: IsoPlayer, square: IsoGridSquare) {
     const action = new ISBaseTimedAction(character);
     action.Type = "TestAction";
     action.maxTime = 120;
@@ -12,7 +18,9 @@ export function TestAction(character: IsoPlayer) {
     action.stopOnWalk = true;
 
     // isValid
-    action.isValid = () => true;
+    action.isValid = () => {
+        return square != null;
+    }
 
     // start
     action.start = () => {
@@ -27,18 +35,18 @@ export function TestAction(character: IsoPlayer) {
     // stop
     action.stop = () => {
         print(`${action.Type} stopped`)
-        ISTimedActionQueue.getTimedActionQueue(character).resetQueue();
+        ISTimedActionQueue.getTimedActionQueue(character).resetQueue()
     }
 
     // perform
     action.perform = () => {
         print(`${action.Type} performed`)
 
-        ISTimedActionQueue.getTimedActionQueue(character).onCompleted(action);
-        ISLogSystem.logAction(action);
+        ISTimedActionQueue.getTimedActionQueue(character).onCompleted(action)
+        ISLogSystem.logAction(action)
     }
 
-    return action;
+    return action
 }
 ```
 
