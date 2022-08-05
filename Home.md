@@ -1,3 +1,10 @@
+# Modules
+
+|[PipeWrench](https://github.com/asledgehammer/PipeWrench)|[PipeWrench Events](https://github.com/asledgehammer/PipeWrench-Events)|[PipeWrench Utils](https://github.com/asledgehammer/PipeWrench-Utils)|
+|---|---|---|
+
+<br>
+
 # Framework & Templates
 
 ## Original Template by Jab
