@@ -53,12 +53,12 @@ export function TestAction(character: IsoPlayer, square: IsoGridSquare) {
 # Testing
 
 ```ts
-import { getSpecificPlayer, InventoryItem, ISContextMenu, IsoPlayer, ISTakePillAction, ISTimedActionQueue } from "PipeWrench";
+import { getSpecificPlayer, InventoryItem, ISContextMenu, IsoGridSquare, IsoPlayer, ISTakePillAction, ISTimedActionQueue } from "PipeWrench";
 import { onFillWorldObjectContextMenu } from "PipeWrench-Events";
 import { TestAction } from "./TimedActions/TestAction";
 
-function doTestAction(player: IsoPlayer) {
-    ISTimedActionQueue.add(TestAction(player));
+function doTestAction(player: IsoPlayer, square: IsoGridSquare) {
+    ISTimedActionQueue.add(TestAction(player, square));
 }
 
 onFillWorldObjectContextMenu.addListener((playerNum: number, context: ISContextMenu, worldObjects: any, test: boolean) => {
@@ -68,6 +68,6 @@ onFillWorldObjectContextMenu.addListener((playerNum: number, context: ISContextM
 
     if (player.getVehicle()) return;
 
-    context.addOption("Do test action", player, doTestAction);
+    context.addOption("Do test action", player, doTestAction, player.getSquare());
 });
 ```
