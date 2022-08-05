@@ -6,7 +6,7 @@ import { ISBaseTimedAction, ISLogSystem, IsoGridSquare, IsoPlayer, ISTimedAction
 /**
  * Test Action
  * @param character The character that execute the action
- * @param square A new parameter for this timed action
+ * @param square Custom parameter for this timed action
  * @returns Return the action
  */
 export function TestAction(character: IsoPlayer, square: IsoGridSquare) {
