@@ -20,7 +20,12 @@ The **hook function** has a variable amount of parameters but the two first para
 - **self** The self object
 - **varargs** Any other params originally passed to the original method
 
-## Examples
+## Notes
+
+> All hooks can be reloaded with no issue using /reloadlua commands.  
+> Original methods are stored and re-applied during the reload process.  
+
+# Examples
 
 Hooking into a TimedAction:new method:
 ```ts
