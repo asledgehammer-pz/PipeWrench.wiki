@@ -1,0 +1,44 @@
+To hook or overwrite a global object method there is an utility class now available into the **PipeWrench-Utils** module.
+
+Import the class into your ts script.
+```ts
+import { hook } from "PipeWrench-Utils";
+```
+
+## Hook Into Function
+
+The **hook** class contain a method named **into** which takes 3 parameters It return true if the hook was successfully applied.
+- **objectName** The global object name to find
+- **methodName** The method to find into the global object
+- **hook** The hook function to apply to that method
+
+
+## Hook Function
+
+The **hook function** has a variable amount of parameters but the two first parameters are always the original method and the self object.
+- **method** The original method to call
+- **self** The self object
+- **varargs** Any other params originally passed to the original method
+
+## Examples
+
+Hooking into a TimedAction:new method:
+```ts
+// Hook into ISTakePillAction:new
+const hooked = hook.into("ISTakePillAction", "new", (_new, self: ISTakePillAction, character: IsoPlayer, item: InventoryItem, time: number) => {
+    const obj = _new(self, character, item, time) as ISTakePillAction;
+    obj.maxTime = 200;
+    return obj;
+});
+if (hooked) print("Hooked into ISTakePillAction:new successfuly")
+```
+
+Hooking into a TimedAction:perform method:
+```ts
+// Hook into ISTakePillAction:perform
+const hooked = hook.into("ISTakePillAction", "perform", (_perform, self: ISTakePillAction) => {
+    print("I took a pill!");
+    return _perform(self);
+});
+if (hooked) print("Hooked into ISTakePillAction:perform successfuly")
+```
