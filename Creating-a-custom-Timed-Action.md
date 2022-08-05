@@ -1,0 +1,67 @@
+
+
+# Basic Timed Action
+
+```ts
+import { ISBaseTimedAction, ISLogSystem, IsoPlayer, ISTimedActionQueue } from "PipeWrench";
+
+export function TestAction(character: IsoPlayer) {
+    const action = new ISBaseTimedAction(character);
+    action.Type = "TestAction";
+    action.maxTime = 120;
+    action.stopOnAim = true;
+    action.stopOnRun = true;
+    action.stopOnWalk = true;
+
+    // isValid
+    action.isValid = () => true;
+
+    // start
+    action.start = () => {
+
+    }
+
+    // update
+    action.update = () => {
+
+    }
+
+    // stop
+    action.stop = () => {
+        print(`${action.Type} stopped`)
+        ISTimedActionQueue.getTimedActionQueue(character).resetQueue();
+    }
+
+    // perform
+    action.perform = () => {
+        print(`${action.Type} performed`)
+
+        ISTimedActionQueue.getTimedActionQueue(character).onCompleted(action);
+        ISLogSystem.logAction(action);
+    }
+
+    return action;
+}
+```
+
+# Testing
+
+```ts
+import { getSpecificPlayer, InventoryItem, ISContextMenu, IsoPlayer, ISTakePillAction, ISTimedActionQueue } from "PipeWrench";
+import { onFillWorldObjectContextMenu } from "PipeWrench-Events";
+import { TestAction } from "./TimedActions/TestAction";
+
+function doTestAction(player: IsoPlayer) {
+    ISTimedActionQueue.add(TestAction(player));
+}
+
+onFillWorldObjectContextMenu.addListener((playerNum: number, context: ISContextMenu, worldObjects: any, test: boolean) => {
+    if (test) return;
+
+    const player = getSpecificPlayer(playerNum);
+
+    if (player.getVehicle()) return;
+
+    context.addOption("Do test action", player, doTestAction);
+});
+```
