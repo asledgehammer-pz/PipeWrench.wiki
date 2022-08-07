@@ -45,6 +45,7 @@ if (hook.into("ISTakePillAction", "new", (_new: Function, self: ISTakePillAction
 
 Hooking into a **TimedAction:perform** method:
 ```ts
+// Hook into ISTakePillAction:perform
 if (hook.into("ISTakePillAction", "perform", (_perform: Function, self: ISTakePillAction) => {
     const player = self.character as IsoPlayer
     const item = self.item as InventoryItem
