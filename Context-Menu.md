@@ -1,4 +1,5 @@
 # Create Context Sub-Menu
+
 ```ts
 // Create context sub-menu
 const hammersOption = context.addOption("Hammers")
@@ -6,7 +7,10 @@ const hammersContext = context.getNew(context) as ISContextMenu
 context.addSubMenu(hammersOption, hammersContext)
 ```
 
+<br>
+
 # Create Context Item Tooltip
+
 ```ts
 const option = context.addOption("Context item")
 
@@ -17,7 +21,10 @@ tooltip.description = `Context tooltip description`
 option.toolTip = tooltip
 ```
 
+<br>
+
 # Create World Context Menu
+
 ```ts
 import { getSpecificPlayer, ISContextMenu, IsoGridSquare, IsoPlayer, ISTimedActionQueue, sendClientCommand } from "PipeWrench"
 import { onFillInventoryObjectContextMenu, onFillWorldObjectContextMenu } from "PipeWrench-Events"
@@ -44,7 +51,10 @@ onFillWorldObjectContextMenu.addListener((playerNum: number, context: ISContextM
 })
 ```
 
+<br>
+
 # Create Inventory Context Menu
+
 ```ts
 import { getSpecificPlayer, HandWeapon, InventoryItem, ISContextMenu, ISEquipWeaponAction, IsoPlayer, ISTimedActionQueue, _instanceof_ } from "PipeWrench"
 import { onFillInventoryObjectContextMenu } from "PipeWrench-Events"
