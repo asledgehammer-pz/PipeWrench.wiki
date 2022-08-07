@@ -1,5 +1,6 @@
 # Example
 ```ts
+import { triggerEvent } from 'PipeWrench';
 import { EventEmitter } from 'PipeWrench-Events';
 
 // Define/Export a listener type
@@ -21,4 +22,7 @@ MusicTrackUpdateEvent.addListener(onMusicTrackUpdate);
 
 // Remove event listener
 MusicTrackUpdateEvent.removeListener(onMusicTrackUpdate);
+
+// Trigger the event
+triggerEvent("MusicTrackUpdate", "track", 1.0);
 ```
