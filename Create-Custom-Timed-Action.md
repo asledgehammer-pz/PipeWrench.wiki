@@ -50,7 +50,7 @@ export function TestAction(character: IsoPlayer, square: IsoGridSquare) {
 }
 ```
 
-# Testing
+# Use/Test Timed Action
 
 ```ts
 import { getSpecificPlayer, InventoryItem, ISContextMenu, IsoGridSquare, IsoPlayer, ISTakePillAction, ISTimedActionQueue } from "PipeWrench";
