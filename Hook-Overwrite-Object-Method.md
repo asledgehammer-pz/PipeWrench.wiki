@@ -29,7 +29,7 @@ The **hook function** has a variable amount of parameters but the two first para
 
 # Examples
 
-Hooking into a TimedAction:new method:
+Hooking into a **TimedAction:new** method:
 ```ts
 // Hook into ISTakePillAction:new
 if (hook.into("ISTakePillAction", "new", (_new: Function, self: ISTakePillAction, character: IsoPlayer, item: InventoryItem, time: number) => {
@@ -43,7 +43,7 @@ if (hook.into("ISTakePillAction", "new", (_new: Function, self: ISTakePillAction
 }
 ```
 
-Hooking into a TimedAction:perform method:
+Hooking into a **TimedAction:perform** method:
 ```ts
 if (hook.into("ISTakePillAction", "perform", (_perform: Function, self: ISTakePillAction) => {
     const player = self.character as IsoPlayer
