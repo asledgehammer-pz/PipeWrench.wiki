@@ -28,8 +28,10 @@ onClientCommand.addListener((module, command, player, args) => {
     if (command == "ping") {
         print("Server received command ping!")
 
-        if (isServer()) sendServerCommand(player, "TestMod", "pong", args) // send normally if server
-        else triggerEvent("OnServerCommand", "TestMod", "pong", args) // send hack for single-player
+        if (isServer()) 
+            sendServerCommand(player, "TestMod", "pong", args) // send normally if server
+        else 
+            triggerEvent("OnServerCommand", "TestMod", "pong", args) // send hack for single-player
     }
 
 })
