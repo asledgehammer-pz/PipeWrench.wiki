@@ -13,7 +13,7 @@ function doSendPing(player: IsoPlayer) {
     sendClientCommand("TestMod", "ping", {})
 }
 
-onFillWorldObjectContextMenu.addListener((playerNum: number, context: ISContextMenu, worldObjects: any, test: boolean) => {
+onFillWorldObjectContextMenu.addListener((playerNum: number, context: ISContextMenu, worldObjects: IsoObject[], test: boolean) => {
     if (test) return
 
     const player = getSpecificPlayer(playerNum)
