@@ -1,4 +1,4 @@
-# Basic Timed Action
+# Write a Timed Action
 
 ```ts
 import { ISBaseTimedAction, ISLogSystem, IsoGridSquare, IsoPlayer, ISTimedActionQueue } from "PipeWrench";
@@ -50,7 +50,7 @@ export function TestAction(character: IsoPlayer, square: IsoGridSquare) {
 }
 ```
 
-# Use/Test Timed Action
+# Use your Timed Action
 
 ```ts
 import { getSpecificPlayer, InventoryItem, ISContextMenu, IsoGridSquare, IsoPlayer, ISTakePillAction, ISTimedActionQueue } from "PipeWrench";
