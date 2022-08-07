@@ -24,7 +24,7 @@
 |[PZPW](https://github.com/Konijima/pzpw)|[PZPW Template](https://github.com/Konijima/pzpw-template)|
 |---|---|
 
-- PZPW - NodeJS command-line tool to install and manage your PZPW Template.
+- PZPW - NodeJS command-line tool to install and manage your PZPW Mods.
 - PZPW Template - Template that handle multiple mods and workshop compilation.
 
 <br>
