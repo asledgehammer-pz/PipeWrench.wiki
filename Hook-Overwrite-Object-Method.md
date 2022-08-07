@@ -33,11 +33,11 @@ Hooking into a **TimedAction:new** method:
 ```ts
 // Hook into ISTakePillAction:new
 if (hook.into("ISTakePillAction", "new", (_new: Function, self: ISTakePillAction, character: IsoPlayer, item: InventoryItem, time: number) => {
-    const obj = _new(self, character, item, time) as ISTakePillAction
+    const obj = _new(self, character, item, time) as ISTakePillAction // execute the original method
 
     obj.maxTime = 300 // change action properties here
 
-    return obj
+    return obj // return the modified object
 })) {
     print("Hooked into ISTakePillAction:new successfuly")
 }
@@ -51,7 +51,7 @@ if (hook.into("ISTakePillAction", "perform", (_perform: Function, self: ISTakePi
 
     player.Say(`I took a ${item.getDisplayName()}!`)
 
-    return _perform(self)
+    return _perform(self) // execute the original method
 })) {
     print("Hooked into ISTakePillAction:perform successfuly")
 }
