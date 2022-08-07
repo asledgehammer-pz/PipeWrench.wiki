@@ -15,7 +15,7 @@ export const MusicTrackUpdateEvent = new EventEmitter<MusicTrackUpdateListener>(
 
 <br>
 
-# Use the custom event
+# Use an event
 
 ```ts
 import { MusicTrackUpdateListener, MusicTrackUpdateEvent } from "./CustomEvents/OnCustomEvent"
