@@ -2,9 +2,11 @@
 
 ```ts
 // Create context sub-menu
-const hammersOption = context.addOption("Hammers")
-const hammersContext = context.getNew(context) as ISContextMenu
-context.addSubMenu(hammersOption, hammersContext)
+const mainOption = context.addOption("Main Option")
+const subContext = context.getNew(context) as ISContextMenu
+context.addSubMenu(mainOption, subContext)
+
+subContext.addOption("Sub Option")
 ```
 
 <br>
