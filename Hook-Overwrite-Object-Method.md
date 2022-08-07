@@ -30,20 +30,27 @@ The **hook function** has a variable amount of parameters but the two first para
 Hooking into a TimedAction:new method:
 ```ts
 // Hook into ISTakePillAction:new
-const hooked = hook.into("ISTakePillAction", "new", (_new, self: ISTakePillAction, character: IsoPlayer, item: InventoryItem, time: number) => {
-    const obj = _new(self, character, item, time) as ISTakePillAction;
-    obj.maxTime = 200;
-    return obj;
-});
-if (hooked) print("Hooked into ISTakePillAction:new successfuly")
+if (hook.into("ISTakePillAction", "new", (_new: Function, self: ISTakePillAction, character: IsoPlayer, item: InventoryItem, time: number) => {
+    const obj = _new(self, character, item, time) as ISTakePillAction
+
+    obj.maxTime = 300 // change action properties here
+
+    return obj
+})) {
+    print("Hooked into ISTakePillAction:new successfuly")
+}
 ```
 
 Hooking into a TimedAction:perform method:
 ```ts
-// Hook into ISTakePillAction:perform
-const hooked = hook.into("ISTakePillAction", "perform", (_perform, self: ISTakePillAction) => {
-    print("I took a pill!");
-    return _perform(self);
-});
-if (hooked) print("Hooked into ISTakePillAction:perform successfuly")
+if (hook.into("ISTakePillAction", "perform", (_perform: Function, self: ISTakePillAction) => {
+    const player = self.character as IsoPlayer
+    const item = self.item as InventoryItem
+
+    player.Say(`I took a ${item.getDisplayName()}!`)
+
+    return _perform(self)
+})) {
+    print("Hooked into ISTakePillAction:perform successfuly")
+}
 ```
