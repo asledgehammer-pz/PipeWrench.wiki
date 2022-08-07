@@ -6,7 +6,7 @@ const hammersContext = context.getNew(context) as ISContextMenu
 context.addSubMenu(hammersOption, hammersContext)
 ```
 
-# onFillWorldObjectContextMenu
+# Create World Context Menu
 ```ts
 import { getSpecificPlayer, ISContextMenu, IsoGridSquare, IsoPlayer, ISTimedActionQueue, sendClientCommand } from "PipeWrench"
 import { onFillInventoryObjectContextMenu, onFillWorldObjectContextMenu } from "PipeWrench-Events"
@@ -33,7 +33,7 @@ onFillWorldObjectContextMenu.addListener((playerNum: number, context: ISContextM
 })
 ```
 
-# onFillInventoryObjectContextMenu
+# Create Inventory Context Menu
 ```ts
 Documentation coming soon...
 ```
