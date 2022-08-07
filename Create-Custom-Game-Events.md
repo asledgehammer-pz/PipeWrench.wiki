@@ -1,4 +1,5 @@
-# Example
+# Create a new custom event
+
 ```ts
 import { LuaEventManager, triggerEvent } from 'PipeWrench'
 import { EventEmitter } from 'PipeWrench-Events'
@@ -14,7 +15,13 @@ export const MusicTrackUpdateEvent = new EventEmitter<MusicTrackUpdateListener>(
 
 // Add the event to Lua Event Manager
 LuaEventManager.AddEvent(MusicTrackUpdateEvent.id)
+```
 
+<br>
+
+# Use the custom event
+
+```ts
 // Create an event listener
 const onMusicTrackUpdate: MusicTrackUpdateListener = (track, volume) => {
     print(`Playing Track: ${track} (Volume: ${volume})`)
