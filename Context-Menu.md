@@ -35,5 +35,53 @@ onFillWorldObjectContextMenu.addListener((playerNum: number, context: ISContextM
 
 # Create Inventory Context Menu
 ```ts
-Documentation coming soon...
+import { getSpecificPlayer, HandWeapon, InventoryItem, ISContextMenu, ISEquipWeaponAction, IsoPlayer, ISTimedActionQueue, _instanceof_ } from "PipeWrench"
+import { onFillInventoryObjectContextMenu } from "PipeWrench-Events"
+
+
+function doEquipHammer(player: IsoPlayer, hammer: HandWeapon) {
+    ISTimedActionQueue.add(new ISEquipWeaponAction(player, hammer, 50, true, false))
+}
+
+onFillInventoryObjectContextMenu.addListener((playerNum: number, context: ISContextMenu, items: any[]) => {
+    const player = getSpecificPlayer(playerNum)
+
+    const hammers: InventoryItem[] = [];
+
+    // Find all selected hammers
+    items.forEach(item => {
+        // Is it an InventoryItem?
+        if (_instanceof_(item, "InventoryItem")) {
+            if ((item as InventoryItem).hasTag("Hammer")) {
+                hammers.push(item);
+            }
+        }
+        // Or it's a collasped item
+        else {
+            const list: any[] = item.items
+            for (let i = 1; i < list.length; i++) {
+                const item: InventoryItem = list[i]
+                if (_instanceof_(item, "InventoryItem") && item.hasTag("Hammer")) {
+                    hammers.push(item)
+                }
+            }
+        }
+    })
+
+    if (hammers.length > 0) {
+
+        // Create context sub-menu
+        const hammersOption = context.addOptionOnTop("Equip Hammer")
+        const hammersContext = context.getNew(context) as ISContextMenu
+        context.addSubMenu(hammersOption, hammersContext)
+    
+        // Add hammers to context sub-menu
+        hammers.forEach((hammer: InventoryItem) => {
+            // print(hammersContext);
+            hammersContext.addOption(hammer.getDisplayName(), player, doEquipHammer, hammer)
+        })
+
+    }
+
+})
 ```
