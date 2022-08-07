@@ -12,7 +12,7 @@ export type MusicTrackUpdateListener = (
 export const MusicTrackUpdate = new EventEmitter<MusicTrackUpdateListener>('MusicTrackUpdate');
 
 // Create an event listener
-const onMusicTrackUpdate = (track: string, volume: number) => {
+const onMusicTrackUpdate: MusicTrackUpdateListener = (track: string, volume: number) => {
     print(`Playing Track: ${track} (Volume: ${volume})`);
 };
 
