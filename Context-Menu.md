@@ -6,6 +6,17 @@ const hammersContext = context.getNew(context) as ISContextMenu
 context.addSubMenu(hammersOption, hammersContext)
 ```
 
+# Create Context Item Tooltip
+```ts
+const option = context.addOption("Context item")
+
+const tooltip = new ISToolTip();
+tooltip.setName(`Context tooltip name`)
+tooltip.description = `Context tooltip description`
+
+option.toolTip = tooltip
+```
+
 # Create World Context Menu
 ```ts
 import { getSpecificPlayer, ISContextMenu, IsoGridSquare, IsoPlayer, ISTimedActionQueue, sendClientCommand } from "PipeWrench"
@@ -77,8 +88,14 @@ onFillInventoryObjectContextMenu.addListener((playerNum: number, context: ISCont
     
         // Add hammers to context sub-menu
         hammers.forEach((hammer: InventoryItem) => {
-            // print(hammersContext);
-            hammersContext.addOption(hammer.getDisplayName(), player, doEquipHammer, hammer)
+            const option = hammersContext.addOption(hammer.getDisplayName(), player, doEquipHammer, hammer)
+
+            const tooltip = new ISToolTip();
+            tooltip.setName(`Equip ${hammer.getDisplayName()}`)
+            const conditionPercent = luautils.round(hammer.getCondition() / hammer.getConditionMax() * 100, 2)
+            tooltip.description = `Condition: ${conditionPercent}%`
+            
+            option.toolTip = tooltip
         })
 
     }
