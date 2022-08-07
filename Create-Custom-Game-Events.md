@@ -1,6 +1,6 @@
 # Create a new custom event
 
-Creating a new event emitter will automatically add the event to the LuaEventManager.
+Creating a new event emitter will automatically add the event to LuaEventManager.
 
 ```ts
 import { EventEmitter } from 'PipeWrench-Events'
