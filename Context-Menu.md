@@ -1,3 +1,11 @@
+# Create Context Sub-Menu
+```ts
+// Create context sub-menu
+const hammersOption = context.addOption("Hammers")
+const hammersContext = context.getNew(context) as ISContextMenu
+context.addSubMenu(hammersOption, hammersContext)
+```
+
 # onFillWorldObjectContextMenu
 ```ts
 import { getSpecificPlayer, ISContextMenu, IsoGridSquare, IsoPlayer, ISTimedActionQueue, sendClientCommand } from "PipeWrench"
