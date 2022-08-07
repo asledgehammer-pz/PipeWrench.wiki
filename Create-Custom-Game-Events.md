@@ -9,7 +9,7 @@ export type MusicTrackUpdateListener = (
 ) => void;
 
 // Create/Export the event
-export const MusicTrackUpdate = new EventEmitter<MusicTrackUpdateListener>('MusicTrackUpdate');
+export const MusicTrackUpdateEvent = new EventEmitter<MusicTrackUpdateListener>('MusicTrackUpdate');
 
 // Create an event listener
 const onMusicTrackUpdate: MusicTrackUpdateListener = (track: string, volume: number) => {
@@ -17,8 +17,8 @@ const onMusicTrackUpdate: MusicTrackUpdateListener = (track: string, volume: num
 };
 
 // Add event listener
-MusicTrackUpdate.addListener(onMusicTrackUpdate);
+MusicTrackUpdateEvent.addListener(onMusicTrackUpdate);
 
 // Remove event listener
-MusicTrackUpdate.removeListener(onMusicTrackUpdate);
+MusicTrackUpdateEvent.removeListener(onMusicTrackUpdate);
 ```
