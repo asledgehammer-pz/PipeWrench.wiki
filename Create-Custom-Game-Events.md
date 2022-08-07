@@ -1,3 +1,4 @@
+# Example
 ```ts
 import { EventEmitter } from 'PipeWrench-Events';
 
