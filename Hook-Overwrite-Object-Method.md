@@ -2,28 +2,28 @@ To hook or overwrite a global object method there is an utility class now availa
 
 Import the class into your ts script.
 ```ts
-import { hook } from "PipeWrench-Utils";
+import { hookInto } from "PipeWrench-Utils";
 ```
 
-## Hook Into Function
+## `hookInto` Method
 
-The **hook** class contain a method named **into** which takes 3 parameters It return true if the hook was successfully applied.
-- **objectName** The global object name to find
-- **methodName** The method to find into the global object
+The **hookInto**  method takes 2 parameters.  
+> Throws an error if the hook is invalid.
+- **target** The target method fullpath
 - **hook** The hook function to apply to that method
 
 
-## Hook Function
+## `hook` param function 
 
-The **hook function** has a variable amount of parameters but the two first parameters are always the original method and the self object.
+The **hook parameter function** has a variable amount of parameters but the two first parameters are always the original method and the self object.
 - **method** The original method to call
 - **self** The self object
 - **varargs** Any other params originally passed to the original method
 
 ## Notes
 
-> All hooks can be reloaded with no issue using /reloadlua commands.  
-> Original methods are stored and re-applied during the reload process.  
+> Reloading a script containing a hook will duplicate the effect.
+> Because of the nature of a hook it's preferred to reload the game (back to main menu and load again).
 
 <br>
 
@@ -31,33 +31,29 @@ The **hook function** has a variable amount of parameters but the two first para
 
 Hooking into a **TimedAction:new** method:
 ```ts
-import { hook } from "PipeWrench-Utils";
+import { hookInto } from "PipeWrench-Utils";
 
 // Hook into ISTakePillAction:new
-if (hook.into("ISTakePillAction", "new", (_new: Function, self: ISTakePillAction, character: IsoPlayer, item: InventoryItem, time: number) => {
-    const obj = _new(self, character, item, time) as ISTakePillAction // execute the original method
+hookInto("ISTakePillAction:new", (_new: Function, self: ISTakePillAction, character: IsoPlayer, item: InventoryItem, time: number) => {
+    const obj = _new(self, character, item, time) as ISTakePillAction
 
     obj.maxTime = 300 // change action properties here
 
-    return obj // return the modified object
-})) {
-    print("Hooked into ISTakePillAction:new successfuly")
-}
+    return obj
+})
 ```
 
 Hooking into a **TimedAction:perform** method:
 ```ts
-import { hook } from "PipeWrench-Utils";
+import { hookInto } from "PipeWrench-Utils";
 
 // Hook into ISTakePillAction:perform
-if (hook.into("ISTakePillAction", "perform", (_perform: Function, self: ISTakePillAction) => {
+hookInto("ISTakePillAction:perform", (_perform: Function, self: ISTakePillAction) => {
     const player = self.character as IsoPlayer
     const item = self.item as InventoryItem
 
     player.Say(`I took a ${item.getDisplayName()}!`)
 
-    return _perform(self) // execute the original method
-})) {
-    print("Hooked into ISTakePillAction:perform successfuly")
-}
+    return _perform(self)
+})
 ```
