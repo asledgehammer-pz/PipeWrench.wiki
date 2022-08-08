@@ -33,4 +33,6 @@
 |[PZTS Template](https://github.com/Z-Machine/pzts-template)|
 |---|
 
-
+- Template is strict, static, heavily DIY and extensible. 
+- Comes with eslint/prettier configured. 
+- Most likely not for newbies
