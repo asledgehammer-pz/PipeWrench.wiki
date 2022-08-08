@@ -17,7 +17,7 @@ The **hookInto**  method takes 2 parameters.
 
 The **hook parameter function** has a variable amount of parameters but the two first parameters are always the original method and the self object.
 - **method** The original method to call
-- **self** The self object
+- **self** The self object, if the hooked function is static self will be the first parameter of that function.
 - **varargs** Any other params originally passed to the original method
 
 ## Notes
