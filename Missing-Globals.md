@@ -1,5 +1,3 @@
-# Missing Globals
-
 PipeWrench typing as complete as it is may be missing some objects and functions.  
 > You can create a git issue to let us know which method is missing
 
