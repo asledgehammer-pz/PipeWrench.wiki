@@ -18,6 +18,9 @@ type RemoveItemFromDistributionFunction = (_dist: KahluaTable, _item: string, _c
 
 // Get the missing global function and cast the new typing on it
 const RemoveItemFromDistribution = getGlobal<RemoveItemFromDistributionFunction>("RemoveItemFromDistribution")
+
+// Get the missing global object
+const SuburbsDistributions = getGlobal<KahluaTable>("SuburbsDistributions")
 ```
 
 
