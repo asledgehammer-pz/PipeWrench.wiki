@@ -1,7 +1,7 @@
 # Client
 ```ts
-import { getPlayer } from "PipeWrench"
-import { onServerCommand } from "PipeWrench-Events"
+import { getPlayer } from "@asledgehammer/pipewrench"
+import { onServerCommand } from "@asledgehammer/pipewrench-events"
 
 onServerCommand.addListener((module, command, args) => {
 
@@ -16,8 +16,8 @@ onServerCommand.addListener((module, command, args) => {
 
 # Server
 ```ts
-import { isClient, isServer, sendServerCommand, triggerEvent } from "PipeWrench"
-import { onClientCommand } from "PipeWrench-Events"
+import { isClient, isServer, sendServerCommand, triggerEvent } from "@asledgehammer/pipewrench"
+import { onClientCommand } from "@asledgehammer/pipewrench-events"
 
 onClientCommand.addListener((module, command, player, args) => {
 
