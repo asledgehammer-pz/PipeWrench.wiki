@@ -1,7 +1,7 @@
 # Write a Timed Action
 
 ```ts
-import { ISBaseTimedAction, ISLogSystem, IsoGridSquare, IsoPlayer, ISTimedActionQueue } from "PipeWrench";
+import { ISBaseTimedAction, ISLogSystem, IsoGridSquare, IsoPlayer, ISTimedActionQueue } from "@asledgehammer/pipewrench";
 
 /**
  * Test Action
@@ -53,8 +53,8 @@ export function TestAction(character: IsoPlayer, square: IsoGridSquare) {
 # Use your Timed Action
 
 ```ts
-import { getSpecificPlayer, InventoryItem, ISContextMenu, IsoGridSquare, IsoPlayer, ISTakePillAction, ISTimedActionQueue } from "PipeWrench";
-import { onFillWorldObjectContextMenu } from "PipeWrench-Events";
+import { getSpecificPlayer, InventoryItem, ISContextMenu, IsoGridSquare, IsoPlayer, ISTakePillAction, ISTimedActionQueue } from "@asledgehammer/pipewrench";
+import { onFillWorldObjectContextMenu } from "@asledgehammer/pipewrench-events";
 import { TestAction } from "./TimedActions/TestAction";
 
 function doTestAction(player: IsoPlayer, square: IsoGridSquare) {
