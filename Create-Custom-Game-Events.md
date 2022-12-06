@@ -3,7 +3,7 @@
 Creating a new event emitter will automatically add the event to LuaEventManager.
 
 ```ts
-import { EventEmitter } from 'PipeWrench-Events'
+import { EventEmitter } from '@asledgehammer/pipewrench-events'
 
 // Define/Export a listener type
 export type MusicTrackUpdateListener = (
