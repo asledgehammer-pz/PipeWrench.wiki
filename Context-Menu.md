@@ -28,8 +28,8 @@ option.toolTip = tooltip
 # Create World Context Menu
 
 ```ts
-import { getSpecificPlayer, ISContextMenu, IsoGridSquare, IsoPlayer, ISTimedActionQueue, sendClientCommand } from "PipeWrench"
-import { onFillInventoryObjectContextMenu, onFillWorldObjectContextMenu } from "PipeWrench-Events"
+import { getSpecificPlayer, ISContextMenu, IsoGridSquare, IsoPlayer, ISTimedActionQueue, sendClientCommand } from "@asledgehammer/pipewrench"
+import { onFillInventoryObjectContextMenu, onFillWorldObjectContextMenu } from "@asledgehammer/pipewrench-events"
 import { TestAction } from "./TimedActions/TestAction"
 
 function doTestAction(player: IsoPlayer, square: IsoGridSquare) {
@@ -58,8 +58,8 @@ onFillWorldObjectContextMenu.addListener((playerNum: number, context: ISContextM
 # Create Inventory Context Menu
 
 ```ts
-import { getSpecificPlayer, HandWeapon, InventoryItem, ISContextMenu, ISEquipWeaponAction, IsoPlayer, ISTimedActionQueue, _instanceof_ } from "PipeWrench"
-import { onFillInventoryObjectContextMenu } from "PipeWrench-Events"
+import { getSpecificPlayer, HandWeapon, InventoryItem, ISContextMenu, ISEquipWeaponAction, IsoPlayer, ISTimedActionQueue, _instanceof_ } from "@asledgehammer/pipewrench"
+import { onFillInventoryObjectContextMenu } from "@asledgehammer/pipewrench-events"
 
 
 function doEquipHammer(player: IsoPlayer, hammer: HandWeapon) {
