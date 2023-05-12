@@ -5,11 +5,10 @@ Create your distribution file in `lua/server/<ModID>/distribution.ts`
 ```ts
 import { KahluaTable } from "PipeWrench"
 import { onPostDistributionMerge } from "PipeWrench-Events"
-import { getGlobal } from "PipeWrench-Utils"
 ```
 ### Add items to SuburbsDistributions
 ```ts
-const SuburbsDistributions = getGlobal<KahluaTable>("SuburbsDistributions")
+const SuburbsDistributions = _G.SuburbsDistributions
 
 table.insert(SuburbsDistributions.all.inventorymale.items, "Baseball")
 table.insert(SuburbsDistributions.all.inventorymale.items, 66)
@@ -17,7 +16,7 @@ table.insert(SuburbsDistributions.all.inventorymale.items, 66)
 
 ### Add items to ProceduralDistributions
 ```ts
-const ProceduralDistributions = getGlobal<KahluaTable>("ProceduralDistributions")
+const ProceduralDistributions = _G.ProceduralDistributions
 
 table.insert(ProceduralDistributions.list.Antiques.items, "Baseball")
 table.insert(ProceduralDistributions.list.Antiques.items, 66)
